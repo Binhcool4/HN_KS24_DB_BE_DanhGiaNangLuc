@@ -1,7 +1,7 @@
 # Bài làm CinemaBox – Database + Backend
 
-Họ tên:
-Mã sinh viên:
+Họ tên:Triệu Quốc Bình
+Mã sinh viên: B24DTCN082
 Lớp:
 
 ## Pha 1 (không dùng AI)
