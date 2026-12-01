@@ -29,4 +29,9 @@ public class MovieController {
     public List<MovieResponse> list(@RequestParam(required = false) String genre) {
         return movieService.list(genre);
     }
+
+    @GetMapping("/{id}/showtimes")
+    public List<vn.rikkei.cinemabox.showtime.ShowtimeResponse> showtimes(@PathVariable Long id) {
+        return movieService.getShowtimes(id);
+    }
 }

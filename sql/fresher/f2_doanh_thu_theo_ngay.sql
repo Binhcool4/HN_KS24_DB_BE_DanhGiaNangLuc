@@ -1,7 +1,8 @@
--- F2. Doanh thu theo ngày chiếu (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
-SELECT DATE(s.show_time) AS show_date, SUM(b.price) AS total_revenue
+SELECT CAST(s.start_time AS DATE) AS ngay,
+       COUNT(*) AS so_luot_dat,
+       SUM(b.total_amount) AS doanh_thu
 FROM bookings b
-JOIN showtimes s ON b.showtime_id = s.id
+JOIN showtimes s ON s.id = b.showtime_id
 WHERE b.status = 'CONFIRMED'
-GROUP BY DATE(s.show_time)
-ORDER BY show_date ASC;
+GROUP BY CAST(s.start_time AS DATE)
+ORDER BY ngay ASC;

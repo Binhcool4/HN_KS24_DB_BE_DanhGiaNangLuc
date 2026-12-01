@@ -15,9 +15,12 @@ import vn.rikkei.cinemabox.common.ResourceNotFoundException;
 public class MovieService {
 
     private final MovieRepository movieRepository;
+    private final vn.rikkei.cinemabox.showtime.ShowtimeRepository showtimeRepository;
 
-    public MovieService(MovieRepository movieRepository) {
+    public MovieService(MovieRepository movieRepository,
+                        vn.rikkei.cinemabox.showtime.ShowtimeRepository showtimeRepository) {
         this.movieRepository = movieRepository;
+        this.showtimeRepository = showtimeRepository;
     }
 
     public MovieResponse getById(Long id) {
@@ -31,5 +34,13 @@ public class MovieService {
                 ? movieRepository.findAll(Sort.by("title").ascending())
                 : movieRepository.findByGenreOrderByTitleAsc(genre.trim().toUpperCase());
         return movies.stream().map(MovieResponse::from).toList();
+    }
+
+    public List<vn.rikkei.cinemabox.showtime.ShowtimeResponse> getShowtimes(Long movieId) {
+        if (!movieRepository.existsById(movieId)) {
+            throw new ResourceNotFoundException("Không tìm thấy phim id=" + movieId);
+        }
+        return showtimeRepository.findByMovieIdOrderByStartTimeAsc(movieId).stream()
+                .map(vn.rikkei.cinemabox.showtime.ShowtimeResponse::from).toList();
     }
 }

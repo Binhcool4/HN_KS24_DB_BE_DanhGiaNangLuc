@@ -1,0 +1,12 @@
+package vn.rikkei.cinemabox.showtime;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public record ShowtimeResponse(Long id, String roomName, LocalDateTime startTime, Long price, Integer availableSeats) {
+    public static ShowtimeResponse from(Showtime showtime) {
+        return new ShowtimeResponse(showtime.getId(), showtime.getRoom().getName(), showtime.getStartTime(),
+                showtime.getPrice(), showtime.getAvailableSeats());
+    }
+
+}
